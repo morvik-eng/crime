@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crime Analysis Dashboard</title>
+<meta name="description" content="Stage 1 college project: Crime Analysis Dashboard showing crime statistics, trends and locations." />
+<!-- Font Awesome icons (CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<!-- Our stylesheet -->
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar">
+  <div class="logo-box">
+    <div class="logo">CA</div>
+    <div>
+      <h2>Crime Analysis</h2>
+      <p>Dashboard</p>
+    </div>
+  </div>
+
+  <nav class="menu">
+    <p class="menu-title">MAIN MENU</p>
+    <a href="#" class="menu-item active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="#" class="menu-item"><i class="fa-solid fa-folder"></i> Crime Data</a>
+    <a href="#" class="menu-item"><i class="fa-solid fa-chart-simple"></i> Analytics</a>
+    <a href="#" class="menu-item"><i class="fa-solid fa-location-dot"></i> Locations</a>
+    <a href="#" class="menu-item"><i class="fa-solid fa-file-lines"></i> Reports</a>
+
+    <p class="menu-title">SYSTEM</p>
+    <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <p class="sb-name">Crime Analysis System</p>
+    <p class="sb-version">Project Version 1.0</p>
+  </div>
+</aside>
+
+<!-- ============ MAIN AREA ============ -->
+<div class="main">
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1>Crime Analysis Dashboard</h1>
+      <p>Overview of crime statistics and trends</p>
+    </div>
+
+    <div class="header-right">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search..." />
+      </div>
+
+      <button class="bell" id="bellBtn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+
+      <div class="profile">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div>
+          <p class="p-name">Admin</p>
+          <p class="p-role">Administrator</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="content">
+
+    <!-- Overview -->
+    <section class="overview">
+      <div>
+        <h2>Overview</h2>
+        <p>Current crime statistics</p>
+      </div>
+      <select id="yearSelect">
+        <option>2026</option>
+        <option>2025</option>
+        <option>2024</option>
+      </select>
+    </section>
+
+    <!-- Statistics cards -->
+    <section class="cards">
+      <div class="card">
+        <div>
+          <p class="card-title">Total Crimes</p>
+          <p class="card-number">12,450</p>
+          <p class="card-note up">&#8593; 12.5% from last month</p>
+        </div>
+        <div class="card-icon blue"><i class="fa-solid fa-shield-halved"></i></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <p class="card-title">Arrests</p>
+          <p class="card-number">3,240</p>
+          <p class="card-note up">&#8593; 8.2% from last month</p>
+        </div>
+        <div class="card-icon lightblue"><i class="fa-solid fa-handcuffs"></i></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <p class="card-title">Solved Cases</p>
+          <p class="card-number">1,850</p>
+          <p class="card-note up">&#8593; 15.4% from last month</p>
+        </div>
+        <div class="card-icon green"><i class="fa-solid fa-circle-check"></i></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <p class="card-title">Pending Cases</p>
+          <p class="card-number">2,130</p>
+          <p class="card-note down">&#8595; 4.3% from last month</p>
+        </div>
+        <div class="card-icon orange"><i class="fa-regular fa-clock"></i></div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Crime Trends</h3>
+          <p>Monthly crime cases</p>
+        </div>
+        <div class="chart-area"><canvas id="trendChart"></canvas></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Crime Categories</h3>
+          <p>Cases by crime type</p>
+        </div>
+        <div class="chart-area"><canvas id="categoryChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Crime locations -->
+    <section class="panel">
+      <div class="panel-head row">
+        <div>
+          <h3>Crime Locations</h3>
+          <p>Geographical distribution of reported crimes</p>
+        </div>
+        <button class="outline-btn">View Map</button>
+      </div>
+
+      <!-- Simple map placeholder (no real map API used in Stage 1) -->
+      <div class="map-placeholder">
+        <div class="road road-h1"></div>
+        <div class="road road-h2"></div>
+        <div class="road road-v1"></div>
+        <div class="road road-v2"></div>
+
+        <span class="marker" style="top:20%; left:18%"></span>
+        <span class="marker" style="top:65%; left:30%"></span>
+        <span class="marker" style="top:35%; left:70%"></span>
+        <span class="marker" style="top:75%; left:80%"></span>
+        <span class="marker" style="top:50%; left:52%"></span>
+
+        <div class="map-text">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <p class="map-title">Crime Location Map</p>
+          <p class="map-sub">Interactive crime map will be connected in the next stage.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Chart.js from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
